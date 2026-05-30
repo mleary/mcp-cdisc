@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CDISC SDTM Validator</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+       max-width: 900px; margin: 2.5rem auto; padding: 0 1.25rem;
+       color: #222; line-height: 1.55; }
+h1 { margin-bottom: 0.5rem; }
+h2 { margin-top: 2rem; border-bottom: 1px solid #eee; padding-bottom: 0.25rem; }
+h3 { margin-top: 1.25rem; margin-bottom: 0.5rem; }
+code { background: #f4f4f6; padding: 0.1rem 0.35rem; border-radius: 3px;
+       font-size: 0.92em; }
+pre { background: #f4f4f6; padding: 0.9rem 1rem; border-radius: 5px;
+      overflow-x: auto; font-size: 0.88em; }
+pre code { background: transparent; padding: 0; }
+.about { background: #eef4fb; border-left: 4px solid #4a86c9;
+         padding: 0.9rem 1rem; border-radius: 4px; margin: 1rem 0 1.5rem; }
+.tool-item { background: #f9f9f9; border-left: 3px solid #4a86c9;
+            padding: 1rem; margin: 1rem 0; border-radius: 4px; }
+.tool-item code { background: #fff; font-weight: 600; }
+.tool-item p { margin: 0.5rem 0 0; }
+.try { background: #fafafa; border: 1px solid #e3e3e6; border-radius: 6px;
+       padding: 1.5rem; margin-top: 0.75rem; }
+.try .row { display: flex; gap: 0.5rem; align-items: center;
+       margin: 0.75rem 0; flex-wrap: wrap; }
+.try select, .try textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+       font-size: 0.85em; padding: 0.6rem; border: 1px solid #d0d0d4;
+       border-radius: 4px; box-sizing: border-box; }
+.try textarea { width: 100%; min-height: 120px; }
+.try select { padding: 0.6rem 0.8rem; }
+.try button { background: #4a86c9; color: white; border: 0;
+       padding: 0.6rem 1.2rem; border-radius: 4px; cursor: pointer;
+       font-size: 0.9em; font-weight: 500; }
+.try button:hover { filter: brightness(0.95); }
+.try button.secondary { background: #666; }
+.try .result { margin-top: 1rem; padding: 1rem; border-radius: 4px;
+       font-size: 0.9em; display: none; }
+.try .result.ok { background: #e6f4ea; border: 1px solid #b7dfc2; color: #1b5e20; }
+.try .result.fail { background: #fdecea; border: 1px solid #f5c2bd; color: #8a1c13; }
+.try .result.error { background: #fff4e5; border: 1px solid #f3d8a0; color: #7a4a00; }
+.try .result pre { background: rgba(255,255,255,0.5); margin: 0.75rem 0 0;
+       padding: 0.75rem 1rem; font-size: 0.85em; }
+.try .result h4 { margin: 0.5rem 0 0.25rem; }
+.try .loading { color: #666; font-style: italic; }
+.muted { color: #888; font-size: 0.9em; }
+.tool-result { margin: 1rem 0; padding: 1rem; border-radius: 4px; border-left: 4px solid #999; }
+.tool-result.pass { background: #e6f4ea; border-left-color: #1b5e20; }
+.tool-result.fail { background: #fdecea; border-left-color: #8a1c13; }
+.tool-result .badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 3px;
+       font-weight: 600; font-size: 0.85em; margin-right: 0.5rem; }
+.tool-result.pass .badge { background: #1b5e20; color: white; }
+.tool-result.fail .badge { background: #8a1c13; color: white; }
+.tool-result h4 { margin: 0 0 0.5rem; color: #333; }
+.tool-result .details { font-size: 0.9em; margin: 0.5rem 0; }
+.tool-result pre { margin: 0.5rem 0 0; }
+</style>
+</head>
+<body>
+<h1>CDISC SDTM Validator</h1>
+<p><span class="muted">Validate Study Data Tabulation Model (SDTM) datasets against SDTMIG 3.4 specifications</span></p>
+
+<div class="about">
+<strong>Note:</strong> This landing page is provided for demonstration and convenience. The MCP tools function independently
+and can be used by AI agents and other clients without this web interface. The three validation tools are available
+via the MCP HTTP endpoint for integration into any workflow — many MCP servers do not provide a front-end like this.
+</div>
+
+<div class="about" style="background: #f0f7ff; border-left-color: #0066cc;">
+<strong>What this does:</strong> This MCP server validates CDISC SDTM datasets using three complementary tools:
+check for required identifiers, validate domain-specific variables, and verify Controlled Terminology (CT) compliance.
+Test the tools below with realistic CDISCPILOT01 sample data.
+</div>
+
+<h2>Available Tools</h2>
+
+<div class="tool-item">
+<h3><code>validate_dataset</code></h3>
+<p>Runs the full validation suite in a single call and returns a combined report. Pass a bundled sample name (see <code>list_sample_datasets</code>) or an inline Dataset JSON object. Recommended entry point for agents — it loads the data, runs all three checks below, and summarizes pass/fail.</p>
+<p><strong>Returns:</strong> <code>{"dataset", "checks": [...], "summary": {"ok", "passed", "failed"}}</code></p>
+</div>
+
+<div class="tool-item">
+<h3><code>check_required_variables</code></h3>
+<p>Validates that a dataset contains the three universal SDTM identifier variables required in every domain:</p>
+<ul>
+<li><strong>STUDYID</strong> — Study identifier</li>
+<li><strong>DOMAIN</strong> — Domain abbreviation (e.g., "DM")</li>
+<li><strong>USUBJID</strong> — Unique subject identifier</li>
+</ul>
+<p><strong>Returns:</strong> <code>{"domain", "required", "missing", "ok"}</code></p>
+</div>
+
+<div class="tool-item">
+<h3><code>check_dm_required_variables</code></h3>
+<p>Validates that the Demographics (DM) domain contains all 12 DM-specific required variables per SDTMIG 3.4 Table 3-1:</p>
+<p>SUBJID, AGE, AGEU, SEX, RACE, ETHNIC, COUNTRY, ARMCD, ARM, ACTARMCD, ACTARM, RFSTDTC</p>
+<p><strong>Returns:</strong> <code>{"required", "missing", "ok"}</code></p>
+</div>
+
+<div class="tool-item">
+<h3><code>check_controlled_terminology</code></h3>
+<p>Validates that values in key variables conform to CDISC Controlled Terminology (CT) codelists:</p>
+<ul>
+<li><strong>SEX:</strong> F, M, U, UNDIFFERENTIATED</li>
+<li><strong>ETHNIC:</strong> HISPANIC OR LATINO, NOT HISPANIC OR LATINO, NOT REPORTED, UNKNOWN</li>
+<li><strong>RACE:</strong> WHITE, BLACK OR AFRICAN AMERICAN, ASIAN, AMERICAN INDIAN OR ALASKA NATIVE, etc.</li>
+<li><strong>AGEU:</strong> YEARS, MONTHS, WEEKS, DAYS, HOURS</li>
+<li><strong>DTHFL:</strong> Y (subject death flag)</li>
+</ul>
+<p><strong>Returns:</strong> <code>{"column", "valid_values", "invalid", "ok"}</code></p>
+</div>
+
+<h2>Test the Tools (Demo Interface)</h2>
+<p>This interactive interface is provided for demonstration. Select a sample dataset and choose which tools to run to see validation results.
+For production use, integrate the MCP tools directly into your workflow via the HTTP endpoint below.</p>
+
+<div class="try">
+  <div class="row">
+    <label for="dataset-select"><strong>Dataset:</strong></label>
+    <select id="dataset-select"><option>Loading samples…</option></select>
+  </div>
+  <p class="muted" id="dataset-source">Datasets are served live from the MCP server's <code>samples/</code> directory — edit a file there and rerun to see the change.</p>
+
+  <div class="row">
+    <button id="btn-validate">Validate dataset</button>
+    <button id="btn-view-json" class="secondary">View Dataset JSON</button>
+  </div>
+
+  <details style="margin-top: 1rem;">
+    <summary class="muted" style="cursor: pointer;">Advanced: run individual tools</summary>
+    <div class="row" style="margin-top: 0.75rem;">
+      <input type="checkbox" id="tool-required" checked> <label for="tool-required">check_required_variables</label>
+      <input type="checkbox" id="tool-dm" checked> <label for="tool-dm">check_dm_required_variables</label>
+      <input type="checkbox" id="tool-ct" checked> <label for="tool-ct">check_controlled_terminology</label>
+    </div>
+    <div class="row">
+      <button id="btn-run" class="secondary">Run Selected Tools</button>
+    </div>
+  </details>
+
+  <div id="results" class="result"></div>
+</div>
+
+
+<h2>Endpoint</h2>
+<p>MCP HTTP endpoint: <code id="endpoint-display"></code></p>
+
+<h2>Setup Instructions</h2>
+
+<h3>Claude Code</h3>
+<pre><code class="endpoint-snippet">claude mcp add --transport http cdisc $endpoint_url</code></pre>
+
+<h3>Claude Desktop</h3>
+<p>Add to <code>~/Library/Application Support/Claude/claude_desktop_config.json</code> (macOS) or <code>%APPDATA%\Claude\claude_desktop_config.json</code> (Windows):</p>
+<pre><code class="endpoint-snippet">{
+  "mcpServers": {
+    "cdisc": {
+      "type": "streamable-http",
+      "url": "$endpoint_url"
+    }
+  }
+}</code></pre>
+
+<h3>VS Code</h3>
+<p>Add to <code>.vscode/mcp.json</code>:</p>
+<pre><code class="endpoint-snippet">{
+  "servers": {
+    "cdisc": {
+      "type": "http",
+      "url": "$endpoint_url"
+    }
+  }
+}</code></pre>
+
+<script>
+(function () {
+  // Construct endpoint from current page location - works for any deployment
+  const basePath = window.location.pathname.replace(/\/$/, '');
+  const ENDPOINT = window.location.origin + basePath + '/mcp';
+  const SAMPLES_BASE = window.location.origin + basePath + '/samples';
+
+  // Datasets are fetched from the server's samples/ directory on demand and
+  // cached by name. Nothing is baked into this page.
+  const datasetCache = {};
+
+  async function fetchSample(name) {
+    if (!datasetCache[name]) {
+      const resp = await fetch(SAMPLES_BASE + '/' + encodeURIComponent(name));
+      if (!resp.ok) throw new Error(`Failed to load sample '${name}' (HTTP ${resp.status})`);
+      datasetCache[name] = await resp.json();
+    }
+    return datasetCache[name];
+  }
+
+  const datasetSelect = document.getElementById("dataset-select");
+  const toolRequired = document.getElementById("tool-required");
+  const toolDm = document.getElementById("tool-dm");
+  const toolCt = document.getElementById("tool-ct");
+  const btnRun = document.getElementById("btn-run");
+  const btnValidate = document.getElementById("btn-validate");
+  const btnViewJson = document.getElementById("btn-view-json");
+  const resultsDiv = document.getElementById("results");
+  const endpointDisplay = document.getElementById("endpoint-display");
+
+  // Populate the dropdown from GET /samples (server-side listing).
+  (async function loadSampleList() {
+    try {
+      const resp = await fetch(SAMPLES_BASE);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const samples = await resp.json();
+      datasetSelect.innerHTML = "";
+      samples.forEach(function (s) {
+        const opt = document.createElement("option");
+        opt.value = s.name;
+        opt.textContent = s.description || `${s.label} (${s.name})`;
+        datasetSelect.appendChild(opt);
+      });
+    } catch (e) {
+      datasetSelect.innerHTML = `<option>Could not load samples: ${e.message}</option>`;
+    }
+  })();
+
+  // Display the endpoint URL
+  if (endpointDisplay) {
+    endpointDisplay.textContent = ENDPOINT;
+  }
+
+  // Fill the $endpoint_url placeholder in the setup snippets with the live endpoint
+  document.querySelectorAll(".endpoint-snippet").forEach(function (el) {
+    el.textContent = el.textContent.replace(/\$endpoint_url/g, ENDPOINT);
+  });
+
+  function extractColumns(dataset) {
+    return dataset.columns.map(c => c.name);
+  }
+
+  function extractValues(dataset, colName) {
+    const colIdx = dataset.columns.findIndex(c => c.name === colName);
+    if (colIdx === -1) return [];
+    if (!dataset.rows) return [];
+    return dataset.rows.map(row => row[colIdx]).filter(v => v !== undefined && v !== "");
+  }
+
+  function showResult(html) {
+    resultsDiv.innerHTML = html;
+    resultsDiv.style.display = "block";
+  }
+
+  function showLoading() {
+    resultsDiv.innerHTML = '<p class="loading">Running validation...</p>';
+    resultsDiv.style.display = "block";
+  }
+
+  btnRun.addEventListener("click", async function () {
+    showLoading();
+    let dataset;
+    try {
+      dataset = await fetchSample(datasetSelect.value);
+    } catch (e) {
+      showResult(`<div class="tool-result fail"><h4><span class="badge">ERROR</span>Loading dataset</h4><div class="details">${e.message}</div></div>`);
+      return;
+    }
+    const columns = extractColumns(dataset);
+
+    let html = "";
+    let allPass = true;
+
+    if (toolRequired.checked) {
+      try {
+        const result = await callMcp("check_required_variables", {
+          columns: columns,
+          domain: dataset.name
+        });
+        const pass = result.ok;
+        allPass = allPass && pass;
+        const statusClass = pass ? "pass" : "fail";
+        const statusText = pass ? "PASS" : "FAIL";
+        html += `<div class="tool-result ${statusClass}">
+          <h4><span class="badge">${statusText}</span>check_required_variables</h4>`;
+        if (result.missing && result.missing.length > 0) {
+          html += `<div class="details"><strong>Missing:</strong> ${result.missing.join(", ")}</div>`;
+        } else if (pass) {
+          html += `<div class="details">All required identifiers present.</div>`;
+        }
+        html += `<pre>${JSON.stringify(result, null, 2)}</pre></div>`;
+      } catch (e) {
+        allPass = false;
+        html += `<div class="tool-result fail">
+          <h4><span class="badge">ERROR</span>check_required_variables</h4>
+          <div class="details">${e.message}</div></div>`;
+      }
+    }
+
+    if (toolDm.checked) {
+      try {
+        const result = await callMcp("check_dm_required_variables", { columns: columns });
+        const pass = result.ok;
+        allPass = allPass && pass;
+        const statusClass = pass ? "pass" : "fail";
+        const statusText = pass ? "PASS" : "FAIL";
+        html += `<div class="tool-result ${statusClass}">
+          <h4><span class="badge">${statusText}</span>check_dm_required_variables</h4>`;
+        if (result.missing && result.missing.length > 0) {
+          html += `<div class="details"><strong>Missing:</strong> ${result.missing.join(", ")}</div>`;
+        } else if (pass) {
+          html += `<div class="details">All DM-specific required variables present.</div>`;
+        }
+        html += `<pre>${JSON.stringify(result, null, 2)}</pre></div>`;
+      } catch (e) {
+        allPass = false;
+        html += `<div class="tool-result fail">
+          <h4><span class="badge">ERROR</span>check_dm_required_variables</h4>
+          <div class="details">${e.message}</div></div>`;
+      }
+    }
+
+    if (toolCt.checked) {
+      const ctColumns = ["SEX", "ETHNIC", "RACE", "AGEU"];
+      for (const col of ctColumns) {
+        if (columns.includes(col)) {
+          try {
+            const values = extractValues(dataset, col);
+            if (values.length > 0) {
+              const result = await callMcp("check_controlled_terminology", {
+                column: col,
+                values: values
+              });
+              const pass = result.ok;
+              allPass = allPass && pass;
+              const statusClass = pass ? "pass" : "fail";
+              const statusText = pass ? "PASS" : "FAIL";
+              html += `<div class="tool-result ${statusClass}">
+                <h4><span class="badge">${statusText}</span>check_controlled_terminology (${col})</h4>`;
+              if (result.invalid && result.invalid.length > 0) {
+                html += `<div class="details"><strong>Invalid values:</strong> ${result.invalid.join(", ")}</div>`;
+              } else if (pass) {
+                html += `<div class="details">All values conform to CDISC CT.</div>`;
+              }
+              html += `<pre>${JSON.stringify(result, null, 2)}</pre></div>`;
+            }
+          } catch (e) {
+            allPass = false;
+            html += `<div class="tool-result fail">
+              <h4><span class="badge">ERROR</span>check_controlled_terminology (${col})</h4>
+              <div class="details">${e.message}</div></div>`;
+          }
+        }
+      }
+    }
+
+    const summaryClass = allPass ? "pass" : "fail";
+    const summaryText = allPass ? "✓ All checks passed" : "✗ Some checks failed";
+    const summaryBg = allPass ? "#e6f4ea" : "#fdecea";
+    const summaryBorder = allPass ? "#1b5e20" : "#8a1c13";
+
+    html = `<div style="background: ${summaryBg}; border: 2px solid ${summaryBorder}; padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+      <strong style="font-size: 1.1em;">${summaryText}</strong>
+    </div>` + html;
+
+    showResult(html);
+  });
+
+  // Server-side validation: one validate_dataset call runs all checks and
+  // returns a combined report. The browser only renders it.
+  btnValidate.addEventListener("click", async function () {
+    showLoading();
+    try {
+      const report = await callMcp("validate_dataset", { dataset_name: datasetSelect.value });
+      const ok = report.summary.ok;
+      const summaryBg = ok ? "#e6f4ea" : "#fdecea";
+      const summaryBorder = ok ? "#1b5e20" : "#8a1c13";
+      const summaryText = ok
+        ? `✓ All checks passed (${report.summary.passed}/${report.summary.passed + report.summary.failed})`
+        : `✗ ${report.summary.failed} check(s) failed (${report.summary.passed}/${report.summary.passed + report.summary.failed} passed)`;
+
+      let html = `<div style="background: ${summaryBg}; border: 2px solid ${summaryBorder}; padding: 1rem; border-radius: 4px; margin-bottom: 1rem;">
+        <strong style="font-size: 1.1em;">${summaryText}</strong>
+        <div class="details">${report.dataset.label} — study ${report.dataset.study || "N/A"}, ${report.dataset.records} records</div>
+      </div>`;
+
+      report.checks.forEach(function (check) {
+        const pass = check.ok;
+        const statusClass = pass ? "pass" : "fail";
+        const statusText = pass ? "PASS" : "FAIL";
+        const title = check.column ? `${check.tool} (${check.column})` : check.tool;
+        html += `<div class="tool-result ${statusClass}">
+          <h4><span class="badge">${statusText}</span>${title}</h4>`;
+        if (check.missing && check.missing.length > 0) {
+          html += `<div class="details"><strong>Missing:</strong> ${check.missing.join(", ")}</div>`;
+        }
+        if (check.invalid && check.invalid.length > 0) {
+          html += `<div class="details"><strong>Invalid values:</strong> ${check.invalid.join(", ")}</div>`;
+        }
+        html += `<pre>${JSON.stringify(check, null, 2)}</pre></div>`;
+      });
+      showResult(html);
+    } catch (e) {
+      showResult(`<div class="tool-result fail"><h4><span class="badge">ERROR</span>validate_dataset</h4><div class="details">${e.message}</div></div>`);
+    }
+  });
+
+  btnViewJson.addEventListener("click", async function () {
+    showLoading();
+    try {
+      const dataset = await fetchSample(datasetSelect.value);
+      showResult(`<h4>Dataset JSON</h4><pre>${JSON.stringify(dataset, null, 2)}</pre>`);
+    } catch (e) {
+      showResult(`<div class="tool-result fail"><h4><span class="badge">ERROR</span>Loading dataset</h4><div class="details">${e.message}</div></div>`);
+    }
+  });
+
+  async function callMcp(toolName, args) {
+    const response = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        jsonrpc: "2.0",
+        id: 1,
+        method: "tools/call",
+        params: { name: toolName, arguments: args }
+      })
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+    const data = await response.json();
+    if (data.error) throw new Error(data.error.message || JSON.stringify(data.error));
+
+    // FastMCP returns result with structuredContent
+    if (data.result?.structuredContent) {
+      return data.result.structuredContent;
+    }
+    if (data.result?.content && Array.isArray(data.result.content)) {
+      const text = data.result.content[0]?.text;
+      return text ? JSON.parse(text) : data.result;
+    }
+    if (data.result) {
+      return data.result;
+    }
+    throw new Error("No result in response");
+  }
+})();
+</script>
+</body>
+</html>

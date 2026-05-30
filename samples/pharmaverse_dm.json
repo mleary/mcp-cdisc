@@ -1,0 +1,50 @@
+{
+  "datasetJSONCreationDateTime": "2026-05-13T10:00:00",
+  "datasetJSONVersion": "1.1.0",
+  "fileOID": "www.cdisc.org.CDISCPILOT01.DM",
+  "originator": "CDISC",
+  "sourceSystem": {
+    "name": "Pharmaverse sdtm.oak",
+    "version": "0.12.0"
+  },
+  "studyOID": "CDISCPILOT01",
+  "metaDataVersionOID": "MDV.CDISCPILOT01.SDTMIG.3.4",
+  "metaDataRef": "https://www.cdisc.org/define-xml",
+  "itemGroupOID": "IG.DM",
+  "records": 5,
+  "name": "DM",
+  "label": "Demographics",
+  "columns": [
+    {"itemOID": "IT.DM.SUBJID",    "name": "SUBJID",    "label": "Subject Identifier for the Study",  "dataType": "string",  "length": 4},
+    {"itemOID": "IT.DM.STUDYID",   "name": "STUDYID",   "label": "Study Identifier",                  "dataType": "string",  "length": 12},
+    {"itemOID": "IT.DM.USUBJID",   "name": "USUBJID",   "label": "Unique Subject Identifier",         "dataType": "string",  "length": 20},
+    {"itemOID": "IT.DM.AGE",       "name": "AGE",       "label": "Age",                                "dataType": "integer", "length": 3},
+    {"itemOID": "IT.DM.AGEU",      "name": "AGEU",      "label": "Age Units",                          "dataType": "string",  "length": 5},
+    {"itemOID": "IT.DM.SEX",       "name": "SEX",       "label": "Sex",                                "dataType": "string",  "length": 1},
+    {"itemOID": "IT.DM.ETHNIC",    "name": "ETHNIC",    "label": "Ethnicity",                         "dataType": "string",  "length": 26},
+    {"itemOID": "IT.DM.RACE",      "name": "RACE",      "label": "Race",                               "dataType": "string",  "length": 36},
+    {"itemOID": "IT.DM.COUNTRY",   "name": "COUNTRY",   "label": "Country",                            "dataType": "string",  "length": 3},
+    {"itemOID": "IT.DM.ARMCD",     "name": "ARMCD",     "label": "Planned Arm Code",                   "dataType": "string",  "length": 6},
+    {"itemOID": "IT.DM.ARM",       "name": "ARM",       "label": "Description of Planned Arm",         "dataType": "string",  "length": 27},
+    {"itemOID": "IT.DM.ACTARMCD",  "name": "ACTARMCD",  "label": "Actual Arm Code",                    "dataType": "string",  "length": 6},
+    {"itemOID": "IT.DM.ACTARM",    "name": "ACTARM",    "label": "Description of Actual Arm",          "dataType": "string",  "length": 27},
+    {"itemOID": "IT.DM.RFSTDTC",   "name": "RFSTDTC",   "label": "Subject Reference Start Date/Time",  "dataType": "string",  "length": 10, "targetDataType": "datetime"},
+    {"itemOID": "IT.DM.RFENDTC",   "name": "RFENDTC",   "label": "Subject Reference End Date/Time",    "dataType": "string",  "length": 10, "targetDataType": "datetime"},
+    {"itemOID": "IT.DM.RFXSTDTC",  "name": "RFXSTDTC",  "label": "Date/Time of First Study Treatment", "dataType": "string",  "length": 10, "targetDataType": "datetime"},
+    {"itemOID": "IT.DM.RFXENDTC",  "name": "RFXENDTC",  "label": "Date/Time of Last Study Treatment",  "dataType": "string",  "length": 10, "targetDataType": "datetime"},
+    {"itemOID": "IT.DM.RFICDTC",   "name": "RFICDTC",   "label": "Date/Time of Informed Consent",      "dataType": "string",  "length": 10, "targetDataType": "datetime"},
+    {"itemOID": "IT.DM.RFPENDTC",  "name": "RFPENDTC",  "label": "Date/Time of End of Participation",  "dataType": "string",  "length": 16, "targetDataType": "datetime"},
+    {"itemOID": "IT.DM.DTHDTC",    "name": "DTHDTC",    "label": "Date/Time of Death",                 "dataType": "string",  "length": 10, "targetDataType": "datetime"},
+    {"itemOID": "IT.DM.DTHFL",     "name": "DTHFL",     "label": "Subject Death Flag",                 "dataType": "string",  "length": 1},
+    {"itemOID": "IT.DM.DOMAIN",    "name": "DOMAIN",    "label": "Domain Abbreviation",                "dataType": "string",  "length": 2},
+    {"itemOID": "IT.DM.DMDTC",     "name": "DMDTC",     "label": "Date/Time of Demographics Demarcation", "dataType": "string",  "length": 10, "targetDataType": "datetime"},
+    {"itemOID": "IT.DM.DMDY",      "name": "DMDY",      "label": "Study Day of Demographics Demarcation", "dataType": "integer", "length": 3}
+  ],
+  "rows": [
+    ["1015", "CDISCPILOT01", "01-701-1015", 63, "YEARS", "F", "HISPANIC OR LATINO", "WHITE", "USA", "Pbo", "PLACEBO", "Pbo", "PLACEBO", "2014-01-02", "2014-07-02", "2014-01-02", "2014-07-02", "2013-12-26", "2014-07-02T11:45", "", "", "DM", "2013-12-26", -7],
+    ["1023", "CDISCPILOT01", "01-701-1023", 64, "YEARS", "M", "HISPANIC OR LATINO", "WHITE", "USA", "Pbo", "PLACEBO", "Pbo", "PLACEBO", "2012-08-05", "2012-09-01", "2012-08-05", "2012-09-01", "2012-07-29", "2012-09-02T10:15", "", "", "DM", "2012-07-22", -14],
+    ["1028", "CDISCPILOT01", "01-701-1028", 71, "YEARS", "M", "NOT HISPANIC OR LATINO", "WHITE", "USA", "Xan_Hi", "Xanomeline High Dose", "Xan_Hi", "Xanomeline High Dose", "2013-07-19", "2014-01-14", "2013-07-19", "2014-01-14", "2013-07-12", "2014-01-14T11:10", "", "", "DM", "2013-07-11", -8],
+    ["1033", "CDISCPILOT01", "01-701-1033", 74, "YEARS", "M", "NOT HISPANIC OR LATINO", "WHITE", "USA", "Xan_Lo", "Xanomeline Low Dose", "Xan_Lo", "Xanomeline Low Dose", "2014-03-18", "2014-03-31", "2014-03-18", "2014-03-31", "2014-03-11", "2014-04-14T10:38", "", "", "DM", "2014-03-10", -8],
+    ["1034", "CDISCPILOT01", "01-701-1034", 77, "YEARS", "F", "NOT HISPANIC OR LATINO", "WHITE", "USA", "Xan_Hi", "Xanomeline High Dose", "Xan_Hi", "Xanomeline High Dose", "2014-07-01", "2014-12-30", "2014-07-01", "2014-12-30", "2014-06-24", "2014-12-30T09:50", "2014-08-22", "Y", "DM", "2014-06-24", -7]
+  ]
+}

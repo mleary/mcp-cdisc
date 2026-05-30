@@ -1,0 +1,49 @@
+{
+  "datasetJSONCreationDateTime": "2026-05-12T10:00:00",
+  "datasetJSONVersion": "1.1.0",
+  "fileOID": "www.example-sponsor.com.STUDY01.DM",
+  "originator": "Example Sponsor",
+  "sourceSystem": {
+    "name": "Example EDC",
+    "version": "2024.1"
+  },
+  "studyOID": "STUDY01",
+  "metaDataVersionOID": "MDV.STUDY01.SDTMIG.3.4",
+  "metaDataRef": "https://example-sponsor.com/study01/define.xml",
+  "itemGroupOID": "IG.DM",
+  "records": 5,
+  "name": "DM",
+  "label": "Demographics",
+  "columns": [
+    {"itemOID": "IT.DM.STUDYID",  "name": "STUDYID",  "label": "Study Identifier",                  "dataType": "string",  "length": 12},
+    {"itemOID": "IT.DM.DOMAIN",   "name": "DOMAIN",   "label": "Domain Abbreviation",               "dataType": "string",  "length": 2},
+    {"itemOID": "IT.DM.USUBJID",  "name": "USUBJID",  "label": "Unique Subject Identifier",         "dataType": "string",  "length": 20},
+    {"itemOID": "IT.DM.SUBJID",   "name": "SUBJID",   "label": "Subject Identifier for the Study",  "dataType": "string",  "length": 10},
+    {"itemOID": "IT.DM.RFSTDTC",  "name": "RFSTDTC",  "label": "Subject Reference Start Date/Time", "dataType": "string",  "length": 10, "targetDataType": "datetime"},
+    {"itemOID": "IT.DM.RFENDTC",  "name": "RFENDTC",  "label": "Subject Reference End Date/Time",   "dataType": "string",  "length": 10, "targetDataType": "datetime"},
+    {"itemOID": "IT.DM.RFXSTDTC", "name": "RFXSTDTC", "label": "Date/Time of First Study Treatment","dataType": "string",  "length": 10, "targetDataType": "datetime"},
+    {"itemOID": "IT.DM.RFXENDTC", "name": "RFXENDTC", "label": "Date/Time of Last Study Treatment", "dataType": "string",  "length": 10, "targetDataType": "datetime"},
+    {"itemOID": "IT.DM.RFICDTC",  "name": "RFICDTC",  "label": "Date/Time of Informed Consent",     "dataType": "string",  "length": 10, "targetDataType": "datetime"},
+    {"itemOID": "IT.DM.RFPENDTC", "name": "RFPENDTC", "label": "Date/Time of End of Participation", "dataType": "string",  "length": 10, "targetDataType": "datetime"},
+    {"itemOID": "IT.DM.DTHDTC",   "name": "DTHDTC",   "label": "Date/Time of Death",                "dataType": "string",  "length": 10, "targetDataType": "datetime"},
+    {"itemOID": "IT.DM.DTHFL",    "name": "DTHFL",    "label": "Subject Death Flag",                "dataType": "string",  "length": 1},
+    {"itemOID": "IT.DM.SITEID",   "name": "SITEID",   "label": "Study Site Identifier",             "dataType": "string",  "length": 4},
+    {"itemOID": "IT.DM.AGE",      "name": "AGE",      "label": "Age",                               "dataType": "integer", "length": 3},
+    {"itemOID": "IT.DM.AGEU",     "name": "AGEU",     "label": "Age Units",                         "dataType": "string",  "length": 10},
+    {"itemOID": "IT.DM.SEX",      "name": "SEX",      "label": "Sex",                               "dataType": "string",  "length": 1},
+    {"itemOID": "IT.DM.RACE",     "name": "RACE",     "label": "Race",                              "dataType": "string",  "length": 60},
+    {"itemOID": "IT.DM.ETHNIC",   "name": "ETHNIC",   "label": "Ethnicity",                         "dataType": "string",  "length": 22},
+    {"itemOID": "IT.DM.ARMCD",    "name": "ARMCD",    "label": "Planned Arm Code",                  "dataType": "string",  "length": 8},
+    {"itemOID": "IT.DM.ARM",      "name": "ARM",      "label": "Description of Planned Arm",        "dataType": "string",  "length": 40},
+    {"itemOID": "IT.DM.ACTARMCD", "name": "ACTARMCD", "label": "Actual Arm Code",                   "dataType": "string",  "length": 8},
+    {"itemOID": "IT.DM.ACTARM",   "name": "ACTARM",   "label": "Description of Actual Arm",         "dataType": "string",  "length": 40},
+    {"itemOID": "IT.DM.COUNTRY",  "name": "COUNTRY",  "label": "Country",                           "dataType": "string",  "length": 3}
+  ],
+  "rows": [
+    ["STUDY01", "DM", "STUDY01-001-001", "001", "2025-03-04", "2025-09-12", "2025-03-05", "2025-09-10", "2025-02-28", "2025-09-12", "", "", "0101", 62, "YEARS", "M", "WHITE",                                     "NOT HISPANIC OR LATINO", "TRT-A",   "Treatment A 50mg QD", "TRT-A",   "Treatment A 50mg QD", "USA"],
+    ["STUDY01", "DM", "STUDY01-001-002", "002", "2025-03-11", "2025-09-19", "2025-03-12", "2025-09-17", "2025-03-06", "2025-09-19", "", "", "0101", 57, "YEARS", "F", "BLACK OR AFRICAN AMERICAN",                  "NOT HISPANIC OR LATINO", "PLACEBO", "Placebo",             "PLACEBO", "Placebo",             "USA"],
+    ["STUDY01", "DM", "STUDY01-002-001", "001", "2025-03-18", "2025-09-25", "2025-03-19", "2025-09-23", "2025-03-13", "2025-09-25", "", "", "0202", 71, "YEARS", "F", "ASIAN",                                     "NOT HISPANIC OR LATINO", "TRT-A",   "Treatment A 50mg QD", "TRT-A",   "Treatment A 50mg QD", "JPN"],
+    ["STUDY01", "DM", "STUDY01-002-002", "002", "2025-04-01", "2025-08-22", "2025-04-02", "2025-08-22", "2025-03-27", "2025-08-22", "2025-08-22", "Y", "0202", 68, "YEARS", "M", "ASIAN",                              "NOT HISPANIC OR LATINO", "TRT-A",   "Treatment A 50mg QD", "TRT-A",   "Treatment A 50mg QD", "JPN"],
+    ["STUDY01", "DM", "STUDY01-003-001", "001", "2025-04-08", "2025-10-15", "2025-04-09", "2025-10-13", "2025-04-03", "2025-10-15", "", "", "0303", 45, "YEARS", "F", "AMERICAN INDIAN OR ALASKA NATIVE",          "HISPANIC OR LATINO",     "PLACEBO", "Placebo",             "PLACEBO", "Placebo",             "DEU"]
+  ]
+}
